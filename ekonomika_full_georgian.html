@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ეკონომიკის ინტერაქტიული და ვიზუალური გზამკვლევი ქართულ ენაზე">
+<title>ეკონომიკა — სრული გზამკვლევი</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fira+GO:wght@400;500;600;700;800&display=swap');
+:root{--bg:#081321;--panel:#101f33;--panel2:#142841;--text:#f4f7fb;--muted:#a9b8ca;--teal:#4ce0c1;--gold:#ffc66d;--line:rgba(160,190,220,.16);--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#15334a 0,transparent 38%),var(--bg);color:var(--text);font-family:'Fira GO',system-ui,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,19,33,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--teal)}nav{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:13px}nav a:hover{color:var(--teal)}.nav-cta{padding:9px 14px;border:1px solid rgba(76,224,193,.45);border-radius:999px;color:var(--teal)}
+.hero{padding:92px 0 64px;position:relative;overflow:hidden}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px var(--teal)}
+h1{font-size:clamp(38px,6vw,74px);line-height:1.12;letter-spacing:-2px;margin:18px 0 20px;max-width:850px}h1 em{font-style:normal;color:var(--teal)}.lead{color:var(--muted);font-size:17px;max-width:760px;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;font-size:13px;transition:.25s transform,.25s background}.btn:hover{transform:translateY(-3px)}.primary{background:var(--teal);color:#06201d}.secondary{border:1px solid var(--line);color:var(--text)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:56px}.stat{padding:19px;border:1px solid var(--line);background:rgba(16,31,51,.7);border-radius:16px}.stat strong{display:block;font-size:25px;color:var(--gold)}.stat small{color:var(--muted);font-size:12px}
+section{padding:60px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:26px}.kicker{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:1.5px}.section-head h2{font-size:clamp(27px,4vw,40px);line-height:1.2;margin:7px 0 0}.section-head p{max-width:480px;color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,rgba(20,40,65,.95),rgba(13,27,45,.95));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-6px);border-color:rgba(76,224,193,.45)}.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(76,224,193,.12);color:var(--teal);font-size:20px;margin-bottom:15px}.card h3{margin:0 0 9px;font-size:17px}.card p,.card li{font-size:13px;color:var(--muted)}.card p{margin:0}.card ul{padding-left:18px;margin:9px 0 0}.wide{grid-column:span 2}
+.definition{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.definition-main{padding:30px;background:linear-gradient(135deg,#123b48,#142b45);border:1px solid rgba(76,224,193,.25);border-radius:20px}.definition-main h3{font-size:22px;margin:0 0 10px}.definition-main p{color:#d1e1e9;margin:0}.quote{padding:25px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}.quote strong{font-size:15px;color:var(--gold)}.quote p{color:var(--muted);font-size:13px;margin-bottom:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.flow-step{position:relative;padding:20px 16px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.flow-step b{display:block;color:var(--teal);font-size:12px;margin-bottom:8px}.flow-step strong{font-size:15px}.flow-step p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:25px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.panel h3{margin:0 0 12px}.panel p{font-size:13px;color:var(--muted)}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:rgba(255,198,109,.12);color:var(--gold);font-size:11px;margin:3px 4px 3px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden;border-radius:14px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:.7px;background:#142841}td{color:var(--muted);background:rgba(16,31,51,.6)}tr:last-child td{border-bottom:0}
+.metric{margin:18px 0}.metric-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar{height:8px;background:#263b53;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--teal),#7caeff);border-radius:20px;transform-origin:left;animation:grow 1.3s ease both}
+.accordion{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0;overflow:hidden}.accordion summary{padding:17px 19px;cursor:pointer;font-weight:700;font-size:14px;list-style:none}.accordion summary:after{content:'＋';float:right;color:var(--teal)}.accordion[open] summary:after{content:'−'}.accordion p{padding:0 19px 18px;margin:0;color:var(--muted);font-size:13px}
+footer{padding:35px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:850px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.definition{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:10px}.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:65px 0 40px}h1{letter-spacing:-1px}.grid,.two{grid-template-columns:1fr}.wide{grid-column:auto}.flow{grid-template-columns:1fr 1fr}.stat{padding:14px}.stat strong{font-size:21px}section{padding:43px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top">ECON<span>•</span>GUIDE</a><nav><a href="#basics">საფუძვლები</a><a href="#systems">სისტემები</a><a href="#macro">მაკროეკონომიკა</a><a href="#finance">ფინანსები</a><a href="#world">მსოფლიო</a></nav><a class="nav-cta" href="#summary">შეჯამება ↗</a></div></header>
+<main id="top">
+<div class="wrap hero">
+ <div class="eyebrow"><span class="dot"></span> ცოდნა • არჩევანი • განვითარება</div>
+ <h1>ეკონომიკა — <em>როგორ მუშაობს</em><br>ჩვენი სამყარო</h1>
+ <p class="lead">ვრცელი, ვიზუალური გზამკვლევი ეკონომიკის ძირითადი პრინციპების, ბაზრების, ფულის, სახელმწიფო პოლიტიკისა და გლობალური ვაჭრობის შესახებ.</p>
+ <div class="hero-actions"><a class="btn primary" href="#basics">შესწავლის დაწყება ↓</a><a class="btn secondary" href="#summary">მთავარი იდეები</a></div>
+ <div class="hero-stats">
+  <div class="stat"><strong>რესურსები</strong><small>შეზღუდულია, საჭიროებები — მრავალფეროვანი</small></div>
+  <div class="stat"><strong>ბაზარი</strong><small>მოთხოვნისა და მიწოდების ურთიერთქმედება</small></div>
+  <div class="stat"><strong>ფული</strong><small>გაცვლისა და ღირებულების საზომი საშუალება</small></div>
+  <div class="stat"><strong>არჩევანი</strong><small>ყოველ გადაწყვეტილებას აქვს ალტერნატიული ღირებულება</small></div>
+ </div>
+</div>
+
+<section id="basics"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">01 / საფუძვლები</div><h2>რა არის ეკონომიკა?</h2></div><p>ეკონომიკა სწავლობს, როგორ იღებენ ადამიანები, კომპანიები და სახელმწიფო გადაწყვეტილებებს შეზღუდული რესურსების გამოყენების შესახებ.</p></div>
+ <div class="definition reveal">
+  <div class="definition-main"><h3>ეკონომიკის მთავარი პრობლემა — სიმწირე</h3><p>დრო, შრომა, მიწა, კაპიტალი და ბუნებრივი რესურსები შეზღუდულია. ამიტომ საზოგადოებას უწევს არჩევანის გაკეთება: რა აწარმოოს, როგორ აწარმოოს და ვისთვის აწარმოოს.</p></div>
+  <div class="quote"><strong>ალტერნატიული ღირებულება</strong><p>როდესაც ერთ არჩევანს ვაკეთებთ, უარს ვამბობთ საუკეთესო სხვა შესაძლებლობაზე. მაგალითად, სწავლისთვის დახარჯული დრო შეიძლება სამუშაოსთვის ვეღარ გამოვიყენოთ.</p></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card reveal"><div class="icon">⚖</div><h3>მიკროეკონომიკა</h3><p>იკვლევს ინდივიდების, ოჯახებისა და კომპანიების გადაწყვეტილებებს, ფასებსა და კონკრეტული ბაზრების მუშაობას.</p></article>
+  <article class="card reveal"><div class="icon">🌐</div><h3>მაკროეკონომიკა</h3><p>სწავლობს მთლიანი ქვეყნის ეკონომიკას: მშპ-ს, ინფლაციას, უმუშევრობას, ეკონომიკურ ზრდასა და სახელმწიფო პოლიტიკას.</p></article>
+  <article class="card reveal"><div class="icon">📊</div><h3>ეკონომიკური ეფექტიანობა</h3><p>რესურსების ისეთი გამოყენება, რომელიც მაქსიმალურ შედეგს იძლევა დანახარჯებისა და დანაკარგების გათვალისწინებით.</p></article>
+ </div>
+</div></section>
+
+<section id="systems"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">02 / ეკონომიკური წყობა</div><h2>ეკონომიკური სისტემები</h2></div><p>სისტემები განსხვავდება იმით, თუ ვინ ფლობს რესურსებს და ვინ იღებს წარმოებისა და განაწილების გადაწყვეტილებებს.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">🛒</div><h3>საბაზრო ეკონომიკა</h3><p>ძირითად გადაწყვეტილებებს მომხმარებლები და ბიზნესი იღებენ. ფასები ხშირად მოთხოვნისა და მიწოდების შედეგად ყალიბდება.</p><span class="pill">კონკურენცია</span><span class="pill">კერძო საკუთრება</span></article>
+  <article class="card reveal"><div class="icon">🏛</div><h3>გეგმური ეკონომიკა</h3><p>სახელმწიფო ცენტრალიზებულად განსაზღვრავს წარმოების მნიშვნელოვან მიზნებს, რესურსების განაწილებასა და ფასების ნაწილს.</p><span class="pill">ცენტრალური დაგეგმვა</span><span class="pill">სახელმწიფო კონტროლი</span></article>
+  <article class="card reveal"><div class="icon">⚙</div><h3>შერეული ეკონომიკა</h3><p>აერთიანებს ბაზრის მექანიზმებსა და სახელმწიფო ჩარევას. თანამედროვე ქვეყნების უმეტესობა შერეულ მოდელს იყენებს.</p><span class="pill">ბაზარი + სახელმწიფო</span></article>
+ </div>
+ <div class="panel reveal" style="margin-top:16px"><h3>სამი ძირითადი ეკონომიკური კითხვა</h3><div class="flow">
+  <div class="flow-step"><b>01 — რა?</b><strong>რა ვაწარმოოთ?</strong><p>რომელი საქონელი და მომსახურებაა საჭირო?</p></div>
+  <div class="flow-step"><b>02 — როგორ?</b><strong>როგორ ვაწარმოოთ?</strong><p>რომელი ტექნოლოგია და რესურსი გამოვიყენოთ?</p></div>
+  <div class="flow-step"><b>03 — ვისთვის?</b><strong>ვინ მიიღებს?</strong><p>როგორ განაწილდება წარმოებული პროდუქტი?</p></div>
+  <div class="flow-step"><b>04 — შედეგი</b><strong>რა ეფექტით?</strong><p>რამდენად სამართლიანი და ეფექტიანია განაწილება?</p></div>
+ </div></div>
+</div></section>
+
+<section id="market"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">03 / ბაზრის მექანიზმი</div><h2>მოთხოვნა, მიწოდება და ფასი</h2></div><p>ბაზარზე ფასი მნიშვნელოვან ინფორმაციას გადასცემს როგორც მყიდველებს, ისე გამყიდველებს.</p></div>
+ <div class="two">
+  <div class="panel reveal"><h3>მოთხოვნა</h3><p>საქონლის ან მომსახურების რაოდენობა, რომლის შეძენაც მომხმარებლებს სურთ და შეუძლიათ სხვადასხვა ფასად.</p><div class="metric"><div class="metric-top"><span>ფასი იზრდება</span><b>მოთხოვნილი რაოდენობა ხშირად ↓</b></div><div class="bar"><span style="--w:42%"></span></div></div><p>მოთხოვნაზე მოქმედებს შემოსავალი, გემოვნება, მოლოდინები, მომხმარებელთა რაოდენობა და შემცვლელი საქონლის ფასები.</p></div>
+  <div class="panel reveal"><h3>მიწოდება</h3><p>საქონლის ან მომსახურების რაოდენობა, რომლის გაყიდვაც მწარმოებლებს სურთ და შეუძლიათ სხვადასხვა ფასად.</p><div class="metric"><div class="metric-top"><span>ფასი იზრდება</span><b>მიწოდებული რაოდენობა ხშირად ↑</b></div><div class="bar"><span style="--w:78%"></span></div></div><p>მიწოდებაზე მოქმედებს წარმოების ხარჯები, ტექნოლოგია, გადასახადები, სუბსიდიები და მწარმოებელთა რაოდენობა.</p></div>
+ </div>
+ <div class="card reveal" style="margin-top:16px"><h3>საბაზრო წონასწორობა</h3><p>წონასწორობის ფასი არის ის ფასი, რომლის დროსაც მოთხოვნილი და მიწოდებული რაოდენობები ერთმანეთს ემთხვევა. თუ ფასი ზედმეტად მაღალია, შეიძლება ჭარბი მიწოდება გაჩნდეს; თუ ძალიან დაბალია — დეფიციტი.</p></div>
+</div></section>
+
+<section id="macro"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">04 / ქვეყნის ეკონომიკა</div><h2>მაკროეკონომიკის მთავარი მაჩვენებლები</h2></div><p>ეს მაჩვენებლები გვეხმარება გავიგოთ, იზრდება თუ არა ეკონომიკა, რამდენად სტაბილურია ფასები და როგორია შრომის ბაზარი.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">📈</div><h3>მთლიანი შიდა პროდუქტი (მშპ)</h3><p>ქვეყნის ტერიტორიაზე გარკვეულ პერიოდში წარმოებული საბოლოო საქონლისა და მომსახურების საბაზრო ღირებულება. მშპ ზომავს ეკონომიკური აქტივობის მასშტაბს.</p></article>
+  <article class="card reveal"><div class="icon">🧾</div><h3>ინფლაცია</h3><p>ფასების საერთო დონის მდგრადი ზრდა. ამცირებს ფულის მსყიდველუნარიანობას, თუ შემოსავალი იმავე ტემპით არ იზრდება.</p></article>
+  <article class="card reveal"><div class="icon">👥</div><h3>უმუშევრობა</h3><p>სამუშაო ძალის ის ნაწილი, რომელსაც სამუშაო არ აქვს, აქტიურად ეძებს სამსახურს და მზად არის დასაქმებისთვის.</p></article>
+  <article class="card reveal"><div class="icon">🚀</div><h3>ეკონომიკური ზრდა</h3><p>ქვეყნის მიერ წარმოებული საქონლისა და მომსახურების მოცულობის ზრდა დროთა განმავლობაში. ხშირად იზომება რეალური მშპ-ით.</p></article>
+  <article class="card reveal"><div class="icon">🛍</div><h3>მოხმარება</h3><p>ოჯახების მიერ საქონელსა და მომსახურებაზე გაწეული ხარჯები. ის ბევრ ქვეყანაში ეკონომიკური აქტივობის მნიშვნელოვანი ნაწილია.</p></article>
+  <article class="card reveal"><div class="icon">🏗</div><h3>ინვესტიცია</h3><p>კაპიტალურ საქონელში, ტექნოლოგიაში, ინფრასტრუქტურასა და წარმოების გაფართოებაში რესურსების ჩადება.</p></article>
+ </div>
+ <div class="panel reveal" style="margin-top:16px"><h3>მშპ-ის ხარჯვითი ფორმულა</h3><p style="font-size:19px;color:var(--text);font-weight:700">მშპ = C + I + G + (X − M)</p><p><b style="color:var(--teal)">C</b> — მოხმარება · <b style="color:var(--teal)">I</b> — ინვესტიცია · <b style="color:var(--teal)">G</b> — სახელმწიფო შესყიდვები · <b style="color:var(--teal)">X</b> — ექსპორტი · <b style="color:var(--teal)">M</b> — იმპორტი.</p></div>
+</div></section>
+
+<section id="finance"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">05 / ფული და ფინანსები</div><h2>ფული, ბანკები და სახელმწიფო ბიუჯეტი</h2></div><p>ფინანსური სისტემა აკავშირებს დანაზოგებს, სესხებს, ინვესტიციებსა და ეკონომიკურ აქტივობას.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">💵</div><h3>ფულის ფუნქციები</h3><ul><li>გაცვლის საშუალება</li><li>ღირებულების საზომი</li><li>დანაზოგის შენახვის საშუალება</li><li>გადახდის გადავადების საშუალება</li></ul></article>
+  <article class="card reveal"><div class="icon">🏦</div><h3>კომერციული ბანკები</h3><p>იღებენ დეპოზიტებს, გასცემენ სესხებს, ამუშავებენ გადახდებს და ხელს უწყობენ ფულის მოძრაობას ეკონომიკაში.</p></article>
+  <article class="card reveal"><div class="icon">🎯</div><h3>ცენტრალური ბანკი</h3><p>მართავს მონეტარულ პოლიტიკას, ზრუნავს ფასების სტაბილურობაზე და ხელს უწყობს ფინანსური სისტემის მდგრადობას.</p></article>
+  <article class="card reveal"><div class="icon">📉</div><h3>საპროცენტო განაკვეთი</h3><p>სესხის აღების ღირებულება ან დანაზოგის სარგებელი. განაკვეთის ცვლილება გავლენას ახდენს მოხმარებასა და ინვესტიციებზე.</p></article>
+  <article class="card reveal"><div class="icon">🧮</div><h3>სახელმწიფო ბიუჯეტი</h3><p>სახელმწიფოს შემოსავლებისა და ხარჯების გეგმა. შემოსავლების ძირითადი წყარო ხშირად გადასახადებია.</p></article>
+  <article class="card reveal"><div class="icon">⚖</div><h3>ფისკალური პოლიტიკა</h3><p>სახელმწიფო ხარჯებისა და გადასახადების ცვლილება ეკონომიკურ აქტივობაზე, დასაქმებასა და მოთხოვნაზე ზემოქმედებისთვის.</p></article>
+ </div>
+ <div class="two" style="margin-top:16px">
+  <div class="panel reveal"><h3>გადასახადების როლი</h3><p>გადასახადები აფინანსებს საზოგადოებრივ მომსახურებებს — განათლებას, ჯანდაცვას, ინფრასტრუქტურასა და უსაფრთხოებას. მათი დიზაინი გავლენას ახდენს სტიმულებსა და შემოსავლების განაწილებაზე.</p></div>
+  <div class="panel reveal"><h3>სახელმწიფო ვალი</h3><p>სახელმწიფოს მიერ აღებული და დაუფარავი ვალდებულებები. ვალი შეიძლება აფინანსებდეს მნიშვნელოვან ინვესტიციებს, თუმცა მისი მდგრადობა დამოკიდებულია ეკონომიკურ ზრდაზე, საპროცენტო ხარჯებსა და ბიუჯეტის შემოსავლებზე.</p></div>
+ </div>
+</div></section>
+
+<section id="world"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">06 / გლობალური ეკონომიკა</div><h2>საერთაშორისო ვაჭრობა და გლობალიზაცია</h2></div><p>ქვეყნები ერთმანეთთან ვაჭრობენ, იზიარებენ ტექნოლოგიებს და კაპიტალს — ამიტომ მათი ეკონომიკები ერთმანეთზეა დამოკიდებული.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">🚢</div><h3>ექსპორტი</h3><p>ქვეყანაში წარმოებული საქონლისა და მომსახურების სხვა ქვეყნებში გაყიდვა.</p></article>
+  <article class="card reveal"><div class="icon">📦</div><h3>იმპორტი</h3><p>უცხო ქვეყნებიდან საქონლისა და მომსახურების შეძენა.</p></article>
+  <article class="card reveal"><div class="icon">💱</div><h3>გაცვლითი კურსი</h3><p>ერთი ვალუტის ფასი სხვა ვალუტასთან მიმართებით. მასზე მოქმედებს მოთხოვნა-მიწოდება, საპროცენტო განაკვეთები და მოლოდინები.</p></article>
+  <article class="card reveal"><div class="icon">🌍</div><h3>გლობალიზაცია</h3><p>ქვეყნების ეკონომიკური, ტექნოლოგიური და სავაჭრო კავშირების გაღრმავება.</p></article>
+  <article class="card reveal"><div class="icon">🤝</div><h3>შედარებითი უპირატესობა</h3><p>ქვეყანას შეუძლია სარგებელი მიიღოს იმ საქონლის წარმოებაზე სპეციალიზაციით, რომლის ალტერნატიული ღირებულებაც შედარებით დაბალია.</p></article>
+  <article class="card reveal"><div class="icon">⛓</div><h3>მიწოდების ჯაჭვი</h3><p>პროდუქტის შექმნისა და მომხმარებლამდე მიტანის ეტაპების ქსელი — ნედლეულიდან წარმოებამდე, ტრანსპორტირებამდე და გაყიდვამდე.</p></article>
+ </div>
+</div></section>
+
+<section id="development"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">07 / განვითარება და გამოწვევები</div><h2>რა ქმნის ძლიერ ეკონომიკას?</h2></div><p>მდგრადი განვითარება მხოლოდ წარმოების ზრდას არ ნიშნავს — მნიშვნელოვანია ადამიანების შესაძლებლობები, გარემო და ინსტიტუტებიც.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">🎓</div><h3>განათლება და უნარები</h3><p>ცოდნა ზრდის შრომის პროდუქტიულობას, ინოვაციის შესაძლებლობასა და ადამიანების დასაქმების პერსპექტივას.</p></article>
+  <article class="card reveal"><div class="icon">💡</div><h3>ტექნოლოგია და ინოვაცია</h3><p>ახალი იდეები და ტექნოლოგიები ამცირებს ხარჯებს, აუმჯობესებს ხარისხს და ქმნის ახალ ბაზრებს.</p></article>
+  <article class="card reveal"><div class="icon">🏛</div><h3>ინსტიტუტები და კანონის უზენაესობა</h3><p>სანდო კანონები, საკუთრების დაცვა და დაბალი კორუფცია ქმნის ბიზნესისა და ინვესტირების ნდობას.</p></article>
+  <article class="card reveal"><div class="icon">🌱</div><h3>მდგრადი განვითარება</h3><p>ეკონომიკური პროგრესი უნდა ითვალისწინებდეს ბუნებრივ რესურსებს, კლიმატსა და მომავალ თაობებს.</p></article>
+  <article class="card reveal"><div class="icon">⚖</div><h3>უთანასწორობა და სიღარიბე</h3><p>ეკონომიკური ზრდის სარგებელი ყოველთვის თანაბრად არ ნაწილდება. მნიშვნელოვანია შესაძლებლობებისა და ძირითადი სერვისების ხელმისაწვდომობა.</p></article>
+  <article class="card reveal"><div class="icon">🛡</div><h3>ეკონომიკური სტაბილურობა</h3><p>ინფლაციის კონტროლი, მდგრადი ფინანსები და ძლიერი ინსტიტუტები ამცირებს კრიზისების ზიანს.</p></article>
+ </div>
+</div></section>
+
+<section id="summary"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">08 / სწრაფი გამეორება</div><h2>მთავარი ცნებები ერთ ცხრილში</h2></div><p>ეს მოკლე შეჯამება დაგეხმარება ძირითადი ტერმინების დამახსოვრებაში.</p></div>
+ <div class="reveal" style="overflow-x:auto;border:1px solid var(--line);border-radius:14px">
+ <table><thead><tr><th>ცნება</th><th>მოკლე განმარტება</th><th>რატომ არის მნიშვნელოვანი?</th></tr></thead><tbody>
+ <tr><td>მშპ</td><td>ქვეყანაში წარმოებული საბოლოო პროდუქტის ღირებულება</td><td>ეკონომიკური აქტივობის საზომი</td></tr>
+ <tr><td>ინფლაცია</td><td>ფასების საერთო დონის ზრდა</td><td>ფულის მსყიდველუნარიანობაზე მოქმედებს</td></tr>
+ <tr><td>უმუშევრობა</td><td>სამუშაოს მაძიებელი უმუშევარი ადამიანების წილი სამუშაო ძალაში</td><td>შრომის ბაზრის მდგომარეობას აჩვენებს</td></tr>
+ <tr><td>პროდუქტიულობა</td><td>წარმოებული პროდუქტი ერთეულ რესურსზე</td><td>გრძელვადიანი ზრდის მნიშვნელოვანი წყაროა</td></tr>
+ <tr><td>მონეტარული პოლიტიკა</td><td>ცენტრალური ბანკის ფულისა და განაკვეთების პოლიტიკა</td><td>ფასების სტაბილურობაზე მოქმედებს</td></tr>
+ <tr><td>ფისკალური პოლიტიკა</td><td>სახელმწიფო ხარჯებისა და გადასახადების მართვა</td><td>მოთხოვნასა და საჯარო სერვისებზე მოქმედებს</td></tr>
+ <tr><td>ექსპორტი / იმპორტი</td><td>უცხოეთში გაყიდვა / უცხოეთიდან შეძენა</td><td>ქვეყნის სავაჭრო კავშირებს აჩვენებს</td></tr>
+ </tbody></table></div>
+ <div class="panel reveal" style="margin-top:16px"><h3>დასკვნა</h3><p style="font-size:15px;color:var(--text)">ეკონომიკა არის არჩევანის, თანამშრომლობისა და რესურსების განაწილების სისტემა. მისი გაგება გვეხმარება უკეთ შევაფასოთ ფასები, სამუშაო ადგილები, სახელმწიფო გადაწყვეტილებები, ბიზნესის განვითარება და ჩვენი ყოველდღიური ფინანსური არჩევანი.</p></div>
+ <h3 style="margin:30px 0 12px">ხშირად დასმული კითხვები</h3>
+ <details class="accordion"><summary>ეკონომიკური ზრდა ყოველთვის ნიშნავს, რომ ყველა უკეთ ცხოვრობს?</summary><p>არა. მშპ-ის ზრდა წარმოების ზრდას აჩვენებს, მაგრამ თავისთავად არ გვიჩვენებს, როგორ ნაწილდება შემოსავალი ან რამდენად უმჯობესდება გარემო და ცხოვრების ხარისხი.</p></details>
+ <details class="accordion"><summary>ინფლაცია ყოველთვის ცუდია?</summary><p>ზომიერი და სტაბილური ინფლაცია ბევრ ეკონომიკაში ნორმალურ მოვლენად ითვლება. ძალიან მაღალი ან არასტაბილური ინფლაცია კი ართულებს დაგეგმვას და აზიანებს მსყიდველუნარიანობას.</p></details>
+ <details class="accordion"><summary>რატომ ვაჭრობენ ქვეყნები ერთმანეთთან?</summary><p>ქვეყნებს განსხვავებული რესურსები, უნარები და წარმოების ხარჯები აქვთ. ვაჭრობა მათ სპეციალიზაციისა და უფრო ფართო არჩევანის მიღების შესაძლებლობას აძლევს.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>ECON•GUIDE — ეკონომიკის სასწავლო გზამკვლევი</span><span>საგანმანათლებლო მასალა · ზოგადი განმარტებები</span></div></footer>
+<script>
+const observer = new IntersectionObserver((entries)=>{
+ entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
